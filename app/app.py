@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import joblib
@@ -5,8 +6,10 @@ import joblib
 # ----------------------------
 # Load trained model & metadata
 # ----------------------------
-model = joblib.load("random_forest_model.pkl1")
-feature_names = joblib.load("feature_names.pkl1")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model = joblib.load(os.path.join(BASE_DIR, "random_forest_model.pkl1"))
+feature_names = joblib.load(os.path.join(BASE_DIR, "feature_names.pkl1"))
 
 # ----------------------------
 # Prepare input template
